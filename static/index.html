@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RevScope — Revenue Intelligence</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e5e7eb;--brand:#4f46e5;--brand2:#eef2ff;--green:#047857;--greenbg:#ecfdf5;--amber:#b45309;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;--shadow:0 10px 30px rgba(15,23,42,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}
+.app{display:flex;min-height:100vh}.sidebar{width:235px;background:#101426;color:#cbd5e1;padding:24px 15px;position:fixed;inset:0 auto 0 0}.logo{color:#fff;font-weight:800;font-size:20px;padding:0 12px 28px}.logo span{color:#818cf8}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#aeb8ca;border:0;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer}.nav button.active,.nav button:hover{background:#202840;color:#fff}
+.main{margin-left:235px;width:calc(100% - 235px);padding:30px 34px}.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--brand);text-transform:uppercase}h1{font-size:28px;margin:4px 0 6px}h2{font-size:18px;margin:0 0 4px}.muted{color:var(--muted)}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:8px;cursor:pointer}.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.danger{color:var(--red)}.btn:hover{filter:brightness(.98)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}.kpi-label{color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.kpi{font-size:26px;font-weight:850;margin-top:8px}.kpi-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.priority-row{display:grid;grid-template-columns:38px 1.5fr .7fr .8fr .8fr;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.priority-row:last-child{border-bottom:0}.rank{font-weight:800;color:var(--muted)}.company{font-weight:750}.small{font-size:12px;color:var(--muted)}.score{font-weight:850}.badge{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:850}.high{color:var(--green);background:var(--greenbg)}.medium{color:var(--amber);background:var(--amberbg)}.low{color:var(--muted);background:#f3f4f6}
+.stage-list{display:grid;gap:10px}.stage-item{display:grid;grid-template-columns:95px 1fr 80px;gap:10px;align-items:center;font-size:12px}.bar{height:8px;background:#eef0f5;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--brand);border-radius:20px}.stage-value{text-align:right;font-weight:750}
+.table-card{margin-bottom:18px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select,.form-grid input,.form-grid select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 11px;outline:none}.toolbar input{min-width:230px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.clickable{cursor:pointer}.clickable:hover{background:#fafaff}.empty{padding:35px;text-align:center;color:var(--muted)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px}.tab{border:0;background:transparent;padding:11px 13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:var(--brand);border-bottom-color:var(--brand);font-weight:800}.view{display:none}.view.active{display:block}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.metric-list{display:grid;gap:12px}.metric-row{display:grid;grid-template-columns:130px 1fr 80px;gap:10px;align-items:center}.metric-bar{height:9px;background:#eef0f5;border-radius:20px;overflow:hidden}.metric-fill{height:100%;background:var(--brand);border-radius:20px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);align-items:center;justify-content:center;padding:20px;z-index:5}.modal{width:min(820px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.2)}.modal-head{display:flex;justify-content:space-between;gap:15px}.close{border:0;background:#f3f4f6;border-radius:8px;padding:8px;cursor:pointer}.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.break-item{border:1px solid var(--line);border-radius:9px;padding:12px}.break-top{display:flex;justify-content:space-between}.mini-bar{height:6px;background:#edf0f5;border-radius:10px;margin-top:8px}.mini-fill{height:100%;background:var(--brand);border-radius:10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid label{display:grid;gap:5px;font-size:12px;font-weight:700;color:#4b5563}.form-grid .full{grid-column:1/-1}.checkbox{display:flex!important;align-items:center;gap:7px;padding-top:24px}.callout{background:var(--brand2);border:1px solid #dfe2ff;border-radius:10px;padding:13px;margin:14px 0}.timeline{display:grid;gap:0;margin-top:12px}.event{position:relative;padding:0 0 15px 22px;border-left:2px solid #e0e3f2}.event:last-child{border-left-color:transparent}.dot{position:absolute;left:-6px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--brand)}.forecast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.forecast .card{box-shadow:none}.notice{padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:12px}.toast{position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:12px 15px;border-radius:9px;display:none;z-index:10}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.grid,.analytics-grid{grid-template-columns:1fr}}@media(max-width:760px){.sidebar{width:64px;padding:18px 8px}.logo{font-size:0}.logo span{font-size:18px}.nav button{font-size:0;text-align:center}.nav button:first-letter{font-size:18px}.main{margin-left:64px;width:calc(100% - 64px);padding:22px 16px}.cards{grid-template-columns:1fr 1fr}.priority-row{grid-template-columns:25px 1fr .6fr}.priority-row>*:nth-child(4),.priority-row>*:nth-child(5){display:none}.forecast{grid-template-columns:1fr}.breakdown,.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">Rev<span>Scope</span></div>
+  <div class="nav">
+    <button class="active" onclick="showView('dashboard',this)">▦ &nbsp; Dashboard</button>
+    <button onclick="showView('accounts',this)">◎ &nbsp; Accounts</button>
+    <button onclick="showView('pipeline',this)">▤ &nbsp; Pipeline</button>
+    <button onclick="showView('analytics',this)">◌ &nbsp; Analytics</button>
+    <button onclick="showView('settings',this)">⚙ &nbsp; ICP settings</button>
+  </div>
+</aside>
+<main class="main">
+<header class="top">
+  <div><div class="eyebrow">Revenue intelligence</div><h1 id="pageTitle">GTM command center</h1><div class="muted">Prioritize accounts, understand pipeline, and forecast revenue.</div></div>
+  <div class="actions"><button class="btn" onclick="loadDemo()">Load demo data</button><button class="btn" onclick="resetDemo()">Reset demo</button><button class="btn" onclick="downloadCsv()">Export CSV</button><button class="btn primary" onclick="openCreate()">+ Add account</button></div>
+</header>
+
+<section id="dashboard" class="view active">
+  <section class="cards" id="kpis"></section>
+  <section class="grid">
+    <div class="card"><div class="section-head"><div><h2>Top account priorities</h2><div class="muted">Accounts ranked by explainable ICP fit</div></div></div><div id="priorityList"></div></div>
+    <div class="card"><div class="section-head"><div><h2>Pipeline value by stage</h2><div class="muted">Where the revenue is concentrated</div></div></div><div id="stageList" class="stage-list"></div></div>
+  </section>
+  <section class="card">
+    <div class="section-head"><div><h2>Revenue forecast</h2><div class="muted">Scenario-based forecast using transparent assumptions</div></div></div>
+    <div class="forecast" id="forecast"></div>
+  </section>
+</section>
+
+<section id="accounts" class="view">
+  <section class="card">
+    <div class="section-head"><div><h2>Accounts</h2><div class="muted">Search, segment and inspect account-level scoring.</div></div></div>
+    <div class="toolbar">
+      <input id="search" placeholder="Search company or industry..." oninput="renderAccounts()">
+      <select id="priorityFilter" onchange="renderAccounts()"><option value="">All priorities</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select>
+      <select id="stageFilter" onchange="renderAccounts()"><option value="">All stages</option></select>
+      <select id="industryFilter" onchange="renderAccounts()"><option value="">All industries</option></select>
+      <select id="geoFilter" onchange="renderAccounts()"><option value="">All geographies</option></select>
+      <label class="btn">Import CSV <input id="csvInput" type="file" accept=".csv" hidden onchange="importCsv(this.files[0])"></label>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Company</th><th>ICP score</th><th>Priority</th><th>Stage</th><th>Deal</th><th>Weighted</th><th>Next action</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+  </section>
+</section>
+
+<section id="pipeline" class="view">
+  <section class="grid">
+    <div class="card"><h2>Pipeline by stage</h2><div class="muted">Deal count, pipeline value and weighted forecast.</div><div id="pipelineTable" style="margin-top:16px"></div></div>
+    <div class="card"><h2>Forecast scenarios</h2><div class="muted">Explicit assumptions, no black-box forecast.</div><div class="forecast" id="forecast2" style="margin-top:16px"></div></div>
+  </section>
+</section>
+
+<section id="analytics" class="view">
+  <section class="cards" id="analyticsKpis"></section>
+  <section class="analytics-grid">
+    <div class="card"><h2>Pipeline by industry</h2><div class="muted">Value and weighted contribution by segment.</div><div id="industryAnalytics" class="metric-list" style="margin-top:16px"></div></div>
+    <div class="card"><h2>Pipeline by geography</h2><div class="muted">Account distribution by market.</div><div id="geoAnalytics" class="metric-list" style="margin-top:16px"></div></div>
+  </section>
+</section>
+
+<section id="settings" class="view">
+  <section class="card">
+    <div class="section-head"><div><h2>ICP scoring configuration</h2><div class="muted">Tune the relative importance of each GTM signal.</div></div><button class="btn primary" onclick="saveSettings()">Save weights</button></div>
+    <div id="weightForm" class="form-grid"></div>
+    <div class="notice" style="margin-top:16px">Scores are normalized to 100, so changing weights changes the relative contribution of each signal while preserving a comparable 0–100 account score. Weights must be non-negative and at least one weight must be positive.</div>
+  </section>
+</section>
+</main></div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+let accounts=[], metrics={}, settings={};
+
+const stages=['New','Contacted','Qualified','Meeting','Proposal','Negotiation','Won','Lost'];
+const labels={industry_fit:'Industry fit',company_size:'Company size',geography_fit:'Geography fit',funding_fit:'Funding fit',technology_fit:'Technology fit',decision_maker:'Decision maker',engagement:'Engagement'};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+const lakhs=n=>'₹'+(Number(n||0)/100000).toFixed(2)+'L';
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+const pct=(v,max)=>Math.min(100,(Number(v)/Number(max||1))*100);
+
+async function api(url,opts){const r=await fetch(url,opts);const d=await r.json();if(!r.ok)throw new Error(d.error||'Request failed');return d}
+async function load(){
+  accounts=await api('/api/accounts'); metrics=await api('/api/metrics'); settings=(await api('/api/settings')).weights;
+  renderKpis(); renderPriority(); renderStages(); renderAccounts(); renderPipeline(); renderForecast(); renderAnalytics(); renderSettings();
+}
+function renderKpis(){
+  document.getElementById('kpis').innerHTML=[
+    ['Accounts',metrics.accounts,'Total tracked accounts'],['Open accounts',metrics.open_accounts,'Active opportunities'],
+    ['Pipeline',money(metrics.pipeline),'Open deal value'],['Weighted pipeline',money(metrics.weighted_pipeline),'Probability-adjusted'],
+    ['Win rate',metrics.win_rate+'%','Won / total accounts']
+  ].map(x=>`<div class="card"><div class="kpi-label">${x[0]}</div><div class="kpi">${x[1]}</div><div class="kpi-sub">${x[2]}</div></div>`).join('');
+}
+function renderPriority(){
+  const top=[...accounts].sort((a,b)=>b.score-a.score).slice(0,5);
+  document.getElementById('priorityList').innerHTML=top.length?top.map((a,i)=>`
+    <div class="priority-row clickable" onclick="openAccount(${a.id})"><div class="rank">0${i+1}</div>
+    <div><div class="company">${esc(a.company)}</div><div class="small">${esc(a.industry||'')} · ${esc(a.stage)}</div></div>
+    <div class="score">${a.score}/100</div><span class="badge ${a.priority.toLowerCase()}">${a.priority}</span><div>${money(a.deal_value)}</div></div>`).join(''):
+    '<div class="empty">Load demo data or add your first account.</div>';
+}
+function renderStages(){
+  const values=Object.values(metrics.by_stage||{}).map(x=>x.value); const max=Math.max(1,...values);
+  document.getElementById('stageList').innerHTML=stages.map(s=>{const x=metrics.by_stage[s]||{count:0,value:0};return`
+    <div class="stage-item"><span>${s}</span><div class="bar"><div class="fill" style="width:${pct(x.value,max)}%"></div></div><span class="stage-value">${lakhs(x.value)}</span></div>`}).join('');
+}
+function renderFilters(){
+  const fill=(id,vals)=>{const el=document.getElementById(id),cur=el.value;el.innerHTML='<option value="">All</option>'+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option>${esc(v)}</option>`).join('');el.value=cur};
+  fill('stageFilter',stages);fill('industryFilter',accounts.map(a=>a.industry));fill('geoFilter',accounts.map(a=>a.geography));
+}
+function renderAccounts(){
+  renderFilters();
+  const q=(document.getElementById('search')?.value||'').toLowerCase(),pf=document.getElementById('priorityFilter')?.value||'',
+        sf=document.getElementById('stageFilter')?.value||'',ind=document.getElementById('industryFilter')?.value||'',geo=document.getElementById('geoFilter')?.value||'';
+  const rows=accounts.filter(a=>(!q||a.company.toLowerCase().includes(q)||(a.industry||'').toLowerCase().includes(q))&&(!pf||a.priority===pf)&&(!sf||a.stage===sf)&&(!ind||a.industry===ind)&&(!geo||a.geography===geo));
+  document.getElementById('accountRows').innerHTML=rows.length?rows.map(a=>`<tr class="clickable" onclick="openAccount(${a.id})">
+    <td><div class="company">${esc(a.company)}</div><div class="small">${esc(a.industry)} · ${a.employees} employees · ${esc(a.geography)}</div></td>
+    <td><b>${a.score}</b>/100</td><td><span class="badge ${a.priority.toLowerCase()}">${a.priority}</span></td><td>${esc(a.stage)}</td><td>${money(a.deal_value)}</td><td>${money(a.weighted_value)}</td><td>${esc(a.recommendation)}</td></tr>`).join(''):
+    '<tr><td colspan="7"><div class="empty">No accounts match the current filters.</div></td></tr>';
+}
+function renderPipeline(){
+  const rows=stages.map(s=>{const x=metrics.by_stage[s];return `<div style="display:grid;grid-template-columns:110px 60px 1fr 100px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)"><b>${s}</b><span>${x.count} deal${x.count===1?'':'s'}</span><div class="bar"><div class="fill" style="width:${pct(x.value,Math.max(1,...Object.values(metrics.by_stage).map(v=>v.value)))}%"></div></div><strong style="text-align:right">${lakhs(x.value)}</strong></div>`}).join('');
+  document.getElementById('pipelineTable').innerHTML=rows;
+}
+function forecastCards(data,target){
+  document.getElementById(target).innerHTML=[
+    ['Conservative',data.conservative,'Won + 65% of weighted open pipeline'],
+    ['Expected',data.expected,'Won + 100% of weighted open pipeline'],
+    ['Optimistic',data.optimistic,'Won + 100% of open pipeline']
+  ].map(x=>`<div class="card"><div class="kpi-label">${x[0]}</div><div class="kpi">${money(x[1])}</div><div class="kpi-sub">${x[2]}</div></div>`).join('');
+}
+async function renderForecast(){const f=await api('/api/forecast');forecastCards(f,'forecast');forecastCards(f,'forecast2')}
+async function renderAnalytics(){
+  const a=await api('/api/analytics');
+  document.getElementById('analyticsKpis').innerHTML=[
+    ['HIGH priority',a.high_priority,'Accounts worth immediate attention'],['MEDIUM priority',a.medium_priority,'Accounts to develop'],
+    ['LOW priority',a.low_priority,'Nurture / deprioritize'],['Avg ICP score',metrics.avg_score,'Across all accounts'],['Avg deal',money(metrics.avg_deal),'Average deal value']
+  ].map(x=>`<div class="card"><div class="kpi-label">${x[0]}</div><div class="kpi">${x[1]}</div><div class="kpi-sub">${x[2]}</div></div>`).join('');
+  metricRows(a.industries,'industryAnalytics',true);metricRows(a.geographies,'geoAnalytics',false);
+}
+function metricRows(data,target,withWeighted){
+  const vals=Object.values(data).map(x=>x.value),max=Math.max(1,...vals);
+  document.getElementById(target).innerHTML=Object.entries(data).sort((a,b)=>b[1].value-a[1].value).map(([k,v])=>
+    `<div class="metric-row"><span>${esc(k)}</span><div class="metric-bar"><div class="metric-fill" style="width:${pct(v.value,max)}%"></div></div><b>${lakhs(v.value)}</b></div>`).join('')||'<div class="empty">No data yet.</div>';
+}
+function renderSettings(){
+  document.getElementById('weightForm').innerHTML=Object.entries(labels).map(([k,l])=>`<label>${l}<input data-weight="${k}" type="number" min="0" step="1" value="${settings[k]}"></label>`).join('');
+}
+async function saveSettings(){
+  const weights={};document.querySelectorAll('[data-weight]').forEach(x=>weights[x.dataset.weight]=Number(x.value));
+  try{await api('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({weights})});await load();toast('ICP weights saved and scores recalculated')}catch(e){toast(e.message)}
+}
+function showView(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const titles={dashboard:'GTM command center',accounts:'Account intelligence',pipeline:'Pipeline & forecast',analytics:'Revenue analytics',settings:'ICP scoring configuration'};
+  document.getElementById('pageTitle').textContent=titles[id];
+}
+function openCreate(){
+ document.getElementById('modal').innerHTML=`<div class="modal-head"><div><div class="eyebrow">New account</div><h1>Add account</h1><div class="muted">Provide enough context for an explainable ICP score.</div></div><button class="close" onclick="closeModal()">✕</button></div>
+ <form onsubmit="createAccount(event)" class="form-grid" style="margin-top:18px">
+ <label>Company<input name="company" required placeholder="Acme Technologies"></label><label>Industry<select name="industry"><option>SaaS</option><option>FinTech</option><option>Healthcare</option><option>Enterprise Tech</option><option>Retail</option><option>Other</option></select></label>
+ <label>Employees<input name="employees" type="number" min="0" value="250"></label><label>Geography<select name="geography"><option>India</option><option>US</option><option>UK</option><option>Singapore</option><option>Other</option></select></label>
+ <label>Funding stage<select name="funding_stage"><option>Series C</option><option>Series B</option><option>Series A</option><option>Seed</option><option>Bootstrapped</option></select></label>
+ <label>Technology fit (0–100)<input name="technology_fit" type="number" min="0" max="100" value="75"></label><label>Engagement (0–15)<input name="engagement" type="number" min="0" max="15" value="8"></label>
+ <label>Deal value<input name="deal_value" type="number" min="0" value="300000"></label><label class="checkbox"><input name="decision_maker" type="checkbox" checked> Decision maker identified</label>
+ <label>Pipeline stage<select name="stage">${stages.map(s=>`<option>${s}</option>`).join('')}</select></label>
+ <div class="full" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Create account</button></div></form>`;
+ document.getElementById('modalBackdrop').style.display='flex';
+}
+async function createAccount(e){e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());data.decision_maker=e.target.decision_maker.checked;try{await api('/api/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});closeModal();await load();toast('Account created')}catch(err){toast(err.message)}}
+async function openAccount(id){
+ const a=await api('/api/accounts/'+id);
+ document.getElementById('modal').innerHTML=`<div class="modal-head"><div><div class="eyebrow">${esc(a.industry||'Account')}</div><h1>${esc(a.company)}</h1><div class="muted">${a.employees||0} employees · ${esc(a.geography||'Unknown')} · ${esc(a.funding_stage||'Unknown funding')}</div></div><button class="close" onclick="closeModal()">✕</button></div>
+ <div style="display:flex;gap:10px;align-items:center;margin-top:18px"><span class="badge ${a.priority.toLowerCase()}">${a.priority} PRIORITY</span><strong style="font-size:22px">${a.score}/100</strong></div>
+ <div class="breakdown">${Object.entries(a.breakdown).map(([k,v])=>`<div class="break-item"><div class="break-top"><span>${esc(k)}</span><b>${v}</b></div><div class="mini-bar"><div class="mini-fill" style="width:${pct(v,settings[Object.keys(labels).find(key=>labels[key]===k)]||25)}%"></div></div></div>`).join('')}</div>
+ <div class="callout"><b>Why prioritize this account?</b><br><span class="small">${esc(a.action_reason)}</span><br><b style="display:inline-block;margin-top:8px">Recommended action</b><br><span class="small">${esc(a.recommendation)}</span><br><span class="small">${esc(a.action_detail)}</span></div>
+ <div class="grid" style="margin:0"><div class="card"><div class="kpi-label">Deal value</div><div class="kpi">${money(a.deal_value)}</div><div class="kpi-sub">Current stage: ${esc(a.stage)}</div></div><div class="card"><div class="kpi-label">Weighted value</div><div class="kpi">${money(a.weighted_value)}</div><div class="kpi-sub">Probability-adjusted forecast</div></div></div>
+ <div style="margin-top:16px;display:flex;gap:8px"><select id="modalStage">${stages.map(s=>`<option ${s===a.stage?'selected':''}>${s}</option>`).join('')}</select><button class="btn primary" onclick="updateStage(${a.id})">Update stage</button></div>
+ <div style="margin-top:22px"><h2>Activity timeline</h2><div class="timeline">${(a.activities||[]).map(x=>`<div class="event"><span class="dot"></span><b>${esc(x.action)}</b><div class="small">${esc(x.note||'')} · ${esc(x.created_at)}</div></div>`).join('')||'<div class="empty">No activity yet.</div>'}</div>
+ <form onsubmit="addActivity(event,${a.id})" style="display:flex;gap:8px;margin-top:10px"><input name="action" required placeholder="Activity, e.g. Discovery call completed" style="flex:1;border:1px solid var(--line);padding:10px;border-radius:8px"><input name="note" placeholder="Optional note" style="flex:1;border:1px solid var(--line);padding:10px;border-radius:8px"><button class="btn">Add</button></form></div>`;
+ document.getElementById('modalBackdrop').style.display='flex';
+}
+async function addActivity(e,id){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());await api('/api/accounts/'+id+'/activities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});openAccount(id);toast('Activity added')}
+async function updateStage(id){try{await api('/api/accounts/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({stage:document.getElementById('modalStage').value})});closeModal();await load();toast('Account stage updated')}catch(e){toast(e.message)}}
+function closeModal(){document.getElementById('modalBackdrop').style.display='none'}
+async function loadDemo(){await api('/api/demo',{method:'POST'});await load();toast('Synthetic demo accounts loaded')}
+async function resetDemo(){if(!confirm('Reset the workspace to the original six synthetic demo accounts?'))return;await api('/api/demo/reset',{method:'POST'});await load();toast('Demo workspace reset')}
+function downloadCsv(){window.location='/api/export'}
+async function importCsv(file){if(!file)return;const fd=new FormData();fd.append('file',file);try{const r=await fetch('/api/import',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw new Error(d.error);await load();toast(`${d.imported} accounts imported`)}catch(e){toast(e.message)}}
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+load().catch(e=>toast(e.message));
+</script>
+</body></html>
